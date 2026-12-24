@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imbu: water reminder</title>
+  <link rel="canonical" href="https://imbu-app.github.io/">
+  <meta name="description" content="Imbu reminds you to drink water at times that fit your day, with a daily goal worked out for you. It works offline, and your data stays on your phone.">
+  <meta property="og:title" content="Imbu: water reminder">
+  <meta property="og:description" content="Imbu reminds you to drink water at times that fit your day, with a daily goal worked out for you. It works offline, and your data stays on your phone.">
+  <meta property="og:url" content="https://imbu-app.github.io/">
+  <meta property="og:image" content="https://imbu-app.github.io/images/card.jpg">
+  <link rel="alternate" hreflang="en" href="https://imbu-app.github.io/">
+  <link rel="alternate" hreflang="ar" href="https://imbu-app.github.io/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://imbu-app.github.io/">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <style>
+    :root {
+      --blue: #1577bc;
+      --deep: #0a4a7c;
+      --edge: #d3e5f1;
+      --ink: #12303f;
+      --soft: #4b6674;
+      --water: #5cc8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--ink);
+      background: #eff7fb linear-gradient(#2f9bd8 0, var(--blue) 260px, var(--deep) 560px, #eff7fb 560px) no-repeat;
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    body:lang(ar) { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; line-height: 1.8; }
+    main { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; }
+    a { color: var(--deep); }
+    a:focus-visible { outline: 3px solid #ffb84d; outline-offset: 3px; }
+    nav.langs { display: flex; justify-content: center; gap: 6px; margin: 0 0 18px; }
+    nav.langs a {
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    nav.langs a[aria-current] { background: #fff; color: var(--deep); font-weight: bold; }
+    header { text-align: center; color: #fff; }
+    header img.logo { width: 120px; height: 120px; filter: drop-shadow(0 8px 14px rgba(3, 35, 64, 0.4)); }
+    h1 { margin: 8px 0 0; font-size: 2.7rem; line-height: 1.2; }
+    .tagline { margin: 6px 0 18px; font-size: 1.2rem; }
+    .get { margin: 0 0 26px; }
+    .soon {
+      display: inline-block;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--deep);
+      font-weight: bold;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--edge);
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(10, 60, 100, 0.10);
+      padding: 24px;
+      margin: 0 0 22px;
+    }
+    .notice { background: #fff8e8; border: 2px solid #e0a02c; }
+    h2 { margin: 0 0 14px; font-size: 1.35rem; }
+    p { margin: 0 0 12px; }
+    .card p:last-child { margin-bottom: 0; }
+    ul.features { list-style: none; padding: 0; margin: 0; }
+    ul.features li { position: relative; padding: 0 0 10px; padding-inline-start: 30px; }
+    ul.features li::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 4px;
+      top: 0.55em;
+      width: 13px;
+      height: 13px;
+      border-radius: 0 50% 50% 50%;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, var(--water), var(--blue));
+    }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .two { grid-template-columns: repeat(2, 1fr); max-width: 520px; margin: 18px auto 0; }
+    .shot { display: block; width: 100%; height: auto; border: 1px solid var(--edge); border-radius: 18px; }
+    .links { text-align: center; }
+    .button {
+      display: inline-block;
+      margin: 6px;
+      padding: 11px 26px;
+      border-radius: 999px;
+      border: 2px solid var(--deep);
+      background: var(--deep);
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .button:hover { background: #07395f; }
+    .button.light { background: #fff; color: var(--deep); }
+    .button.light:hover { background: #e4f2fa; }
+    footer { text-align: center; color: var(--soft); font-size: 0.9rem; }
+    footer p { margin: 0 0 4px; }
+    @media (max-width: 600px) {
+      h1 { font-size: 2.2rem; }
+      .card { padding: 18px 16px; }
+      .shots { gap: 8px; }
+      .shot { border-radius: 10px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+<nav class="langs" aria-label="Languages">
+  <a href="index.html" hreflang="en" lang="en" aria-current="page">English</a>
+  <a href="ar/index.html" hreflang="ar" lang="ar">العربية</a>
+</nav>
+<header>
+  <img class="logo" src="images/logo.webp" alt="" width="240" height="240">
+  <h1>Imbu</h1>
+  <p class="tagline">Gentle reminders to drink water</p>
+  <p class="get"><span class="soon">Coming soon to Google Play</span></p>
+</header>
+
+<section class="card">
+  <p>Imbu, named after the word Egyptian children use for water, works out how much water to drink in a day, spreads it over the hours you are awake, and reminds you.</p>
+  <ul class="features">
+    <li><strong>A goal for you:</strong> from sex, age, weight, height and activity. The app shows every step of the calculation with its published sources.</li>
+    <li><strong>One tap:</strong> “I drank” or “In 10 minutes”, right in the notification, without opening the app.</li>
+    <li><strong>A widget and a living icon:</strong> the drop on your home screen and the app's icon fill as you drink.</li>
+    <li><strong>Days of fasting, if you turn them on:</strong> dawn to sunset or hours you choose. The water is spread over the rest of the day, with no reminders during the fast.</li>
+    <li><strong>Statistics:</strong> your last 7 days: how much you drank and when you reached the goal.</li>
+    <li><strong>Your phone only:</strong> no account, and what you enter stays on your phone.</li>
+  </ul>
+</section>
+
+<section class="card notice" id="disclaimer">
+  <h2>Disclaimer</h2>
+  <p>Imbu is <b>not a medical device and does not diagnose, treat, cure, or prevent any medical condition</b>. Its numbers are a general estimate for healthy people, not medical advice. Consult a healthcare professional before fasting or changing how much you drink.</p>
+  <p><a href="disclaimer.html"><b>Read the full disclaimer</b></a></p>
+</section>
+
+<section class="card">
+  <h2>In the app</h2>
+  <div class="shots">
+    <img class="shot" src="images/home.webp" alt="The water drop, three quarters full, with the I drank button" width="520" height="985" loading="lazy">
+    <img class="shot" src="images/stats.webp" alt="A chart of the last seven days" width="520" height="985" loading="lazy">
+    <img class="shot" src="images/dark.webp" alt="The same screen in the dark theme" width="520" height="985" loading="lazy">
+  </div>
+</section>
+
+<section class="card">
+  <h2>Imbu Plus</h2>
+  <p>An optional one-time purchase, no subscription: up to 7 people on one phone, statistics for every week, month and year, colors and shapes for the water, and any audio file as the reminder sound. Without it the app is for one person.</p>
+  <div class="shots two">
+    <img class="shot" src="images/people.webp" alt="Three people, each with their own goal and drop" width="520" height="985" loading="lazy">
+    <img class="shot" src="images/look.webp" alt="Choosing a color and a shape, here a rose" width="520" height="985" loading="lazy">
+  </div>
+</section>
+
+<section class="card links">
+  <h2>Good to know</h2>
+  <a class="button" href="disclaimer.html">Disclaimer</a>
+  <a class="button" href="privacy-policy.html">Privacy Policy</a>
+  <a class="button light" href="mailto:maemf.support@gmail.com">Contact</a>
+</section>
+
+<footer>
+  <p>&copy; 2026 Imbu</p>
+  <p>Google Play is a trademark of Google LLC.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إمبو: منبه شرب الماء</title>
+  <link rel="canonical" href="https://imbu-app.github.io/ar/">
+  <meta name="description" content="يذكّرك إمبو بشرب الماء في مواعيد تناسب يومك، بهدف يومي محسوب لك. يعمل دون إنترنت، وتبقى بياناتك على هاتفك.">
+  <meta property="og:title" content="إمبو: منبه شرب الماء">
+  <meta property="og:description" content="يذكّرك إمبو بشرب الماء في مواعيد تناسب يومك، بهدف يومي محسوب لك. يعمل دون إنترنت، وتبقى بياناتك على هاتفك.">
+  <meta property="og:url" content="https://imbu-app.github.io/ar/">
+  <meta property="og:image" content="https://imbu-app.github.io/images/ar/card.jpg">
+  <link rel="alternate" hreflang="en" href="https://imbu-app.github.io/">
+  <link rel="alternate" hreflang="ar" href="https://imbu-app.github.io/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://imbu-app.github.io/">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <style>
+    :root {
+      --blue: #1577bc;
+      --deep: #0a4a7c;
+      --edge: #d3e5f1;
+      --ink: #12303f;
+      --soft: #4b6674;
+      --water: #5cc8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--ink);
+      background: #eff7fb linear-gradient(#2f9bd8 0, var(--blue) 260px, var(--deep) 560px, #eff7fb 560px) no-repeat;
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    body:lang(ar) { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; line-height: 1.8; }
+    main { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; }
+    a { color: var(--deep); }
+    a:focus-visible { outline: 3px solid #ffb84d; outline-offset: 3px; }
+    nav.langs { display: flex; justify-content: center; gap: 6px; margin: 0 0 18px; }
+    nav.langs a {
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    nav.langs a[aria-current] { background: #fff; color: var(--deep); font-weight: bold; }
+    header { text-align: center; color: #fff; }
+    header img.logo { width: 120px; height: 120px; filter: drop-shadow(0 8px 14px rgba(3, 35, 64, 0.4)); }
+    h1 { margin: 8px 0 0; font-size: 2.7rem; line-height: 1.2; }
+    .tagline { margin: 6px 0 18px; font-size: 1.2rem; }
+    .get { margin: 0 0 26px; }
+    .soon {
+      display: inline-block;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--deep);
+      font-weight: bold;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--edge);
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(10, 60, 100, 0.10);
+      padding: 24px;
+      margin: 0 0 22px;
+    }
+    .notice { background: #fff8e8; border: 2px solid #e0a02c; }
+    h2 { margin: 0 0 14px; font-size: 1.35rem; }
+    p { margin: 0 0 12px; }
+    .card p:last-child { margin-bottom: 0; }
+    ul.features { list-style: none; padding: 0; margin: 0; }
+    ul.features li { position: relative; padding: 0 0 10px; padding-inline-start: 30px; }
+    ul.features li::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 4px;
+      top: 0.55em;
+      width: 13px;
+      height: 13px;
+      border-radius: 0 50% 50% 50%;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, var(--water), var(--blue));
+    }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .two { grid-template-columns: repeat(2, 1fr); max-width: 520px; margin: 18px auto 0; }
+    .shot { display: block; width: 100%; height: auto; border: 1px solid var(--edge); border-radius: 18px; }
+    .links { text-align: center; }
+    .button {
+      display: inline-block;
+      margin: 6px;
+      padding: 11px 26px;
+      border-radius: 999px;
+      border: 2px solid var(--deep);
+      background: var(--deep);
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .button:hover { background: #07395f; }
+    .button.light { background: #fff; color: var(--deep); }
+    .button.light:hover { background: #e4f2fa; }
+    footer { text-align: center; color: var(--soft); font-size: 0.9rem; }
+    footer p { margin: 0 0 4px; }
+    @media (max-width: 600px) {
+      h1 { font-size: 2.2rem; }
+      .card { padding: 18px 16px; }
+      .shots { gap: 8px; }
+      .shot { border-radius: 10px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+<nav class="langs" aria-label="اللغات">
+  <a href="../index.html" hreflang="en" lang="en">English</a>
+  <a href="../ar/index.html" hreflang="ar" lang="ar" aria-current="page">العربية</a>
+</nav>
+<header>
+  <img class="logo" src="../images/logo.webp" alt="" width="240" height="240">
+  <h1>إمبو</h1>
+  <p class="tagline">تذكير هادئ لشرب الماء</p>
+  <p class="get"><span class="soon">قريباً على Google Play</span></p>
+</header>
+
+<section class="card">
+  <p>يحسب إمبو كم تحتاج أن تشرب في اليوم، ويوزع الكمية على ساعات استيقاظك، ويذكّرك في المواعيد.</p>
+  <ul class="features">
+    <li><strong>هدف محسوب لك:</strong> من النوع والعمر والوزن والطول والنشاط. ويعرض التطبيق الحساب خطوة بخطوة مع مصادره المنشورة.</li>
+    <li><strong>ضغطة واحدة:</strong> “شربت” أو “بعد 10 دقائق” من الإشعار نفسه، دون فتح التطبيق.</li>
+    <li><strong>ويدجت وأيقونة تمتلئ:</strong> تمتلئ القطرة على شاشة هاتفك وأيقونة التطبيق كلما شربت.</li>
+    <li><strong>أيام الصيام، إن فعّلتها:</strong> من الفجر إلى المغرب أو بساعات تحددها. يتوزع الماء على باقي اليوم، دون تذكير وقت الصيام.</li>
+    <li><strong>إحصائيات:</strong> آخر 7 أيام: كم شربت، ومتى وصلت إلى هدفك.</li>
+    <li><strong>على هاتفك فقط:</strong> دون حساب، وتبقى بياناتك على هاتفك.</li>
+  </ul>
+</section>
+
+<section class="card notice" id="disclaimer">
+  <h2>إخلاء المسؤولية</h2>
+  <p>إمبو <b>ليس جهازاً طبياً، ولا يشخّص أو يعالج أو يشفي أو يمنع أي حالة مرضية</b>. أرقامه تقدير عام للأشخاص الأصحاء وليست نصيحة طبية. استشر الطبيب قبل الصيام أو تغيير كمية الماء.</p>
+  <p><a href="disclaimer.html"><b>اقرأ إخلاء المسؤولية كاملاً</b></a></p>
+</section>
+
+<section class="card">
+  <h2>من داخل التطبيق</h2>
+  <div class="shots">
+    <img class="shot" src="../images/ar/home.webp" alt="قطرة الماء ممتلئة إلى ثلاثة أرباعها، وتحتها زر شربت" width="520" height="985" loading="lazy">
+    <img class="shot" src="../images/ar/stats.webp" alt="رسم بياني لآخر سبع أيام" width="520" height="985" loading="lazy">
+    <img class="shot" src="../images/ar/dark.webp" alt="الشاشة نفسها بالمظهر الداكن" width="520" height="985" loading="lazy">
+  </div>
+</section>
+
+<section class="card">
+  <h2>إمبو بلس</h2>
+  <p>شراء اختياري مرة واحدة، دون اشتراك: حتى 7 أفراد على الهاتف نفسه، وإحصائيات كل الأسابيع والشهور والسنوات، وألوان وأشكال للماء، وأي ملف صوت ليكون صوت التذكير. ومن دونه التطبيق لشخص واحد.</p>
+  <div class="shots two">
+    <img class="shot" src="../images/ar/people.webp" alt="ثلاثة أفراد، لكل واحد هدفه وقطرته" width="520" height="985" loading="lazy">
+    <img class="shot" src="../images/ar/look.webp" alt="اختيار اللون والشكل، وهنا وردة" width="520" height="985" loading="lazy">
+  </div>
+</section>
+
+<section class="card links">
+  <h2>معلومات مهمة</h2>
+  <a class="button" href="disclaimer.html">إخلاء المسؤولية</a>
+  <a class="button" href="privacy-policy.html">سياسة الخصوصية</a>
+  <a class="button light" href="mailto:maemf.support@gmail.com">تواصل معنا</a>
+</section>
+
+<footer>
+  <p>&copy; 2026 إمبو</p>
+  <p>Google Play علامة تجارية لشركة Google LLC.</p>
+</footer>
+</main>
+</body>
+</html>
